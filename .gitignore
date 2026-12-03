@@ -1,0 +1,16 @@
+# Cabal / GHC build artifacts
+dist-newstyle/
+cabal.project.local*
+.ghc.environment.*
+*.hi
+*.o
+*.dyn_hi
+*.dyn_o
+
+# macOS Finder metadata
+.DS_Store
+
+# Advent of Code personal puzzle inputs
+# (Keep public example inputs)
+inputs/*.txt
+!inputs/*_example.txt
