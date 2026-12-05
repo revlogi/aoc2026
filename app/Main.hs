@@ -1,17 +1,30 @@
 module Main (main) where
 
+import Control.Exception
 import Day01 qualified
 import Day02 qualified
 import Day03 qualified
 import Day04 qualified
 import Day05 qualified
+import GHC.Clock (getMonotonicTimeNSec)
 import System.Environment (getArgs)
+import System.IO (readFile')
+import Text.Printf (printf)
+
+timePart :: (Show a) => String -> (String -> a) -> String -> IO ()
+timePart label solve input = do
+  t0 <- getMonotonicTimeNSec
+  let out = show (solve input)
+  _ <- evaluate (length out)
+  t1 <- getMonotonicTimeNSec
+  let ms = fromIntegral (t1 - t0) / 1e6 :: Double
+  printf "%s: %s (%.2f ms)\n" label out ms
 
 runDay :: (Show a, Show b) => FilePath -> (String -> a) -> (String -> b) -> IO ()
 runDay path p1 p2 = do
-  input <- readFile path
-  putStrLn $ "Part 1: " ++ show (p1 input)
-  putStrLn $ "Part 2: " ++ show (p2 input)
+  input <- readFile' path
+  timePart "Part 1: " p1 input
+  timePart "Part 2: " p2 input
 
 main :: IO ()
 main = do
