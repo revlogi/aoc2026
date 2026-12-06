@@ -6,6 +6,7 @@ import Day02 qualified
 import Day03 qualified
 import Day04 qualified
 import Day05 qualified
+import Day06 qualified
 import GHC.Clock (getMonotonicTimeNSec)
 import System.Environment (getArgs)
 import System.IO (readFile')
@@ -23,8 +24,8 @@ timePart label solve input = do
 runDay :: (Show a, Show b) => FilePath -> (String -> a) -> (String -> b) -> IO ()
 runDay path p1 p2 = do
   input <- readFile' path
-  timePart "Part 1: " p1 input
-  timePart "Part 2: " p2 input
+  timePart "Part 1" p1 input
+  timePart "Part 2" p2 input
 
 main :: IO ()
 main = do
@@ -39,4 +40,5 @@ main = do
     "3" -> runDay ("inputs/day03" ++ suffix ++ ".txt") Day03.part1 Day03.part2
     "4" -> runDay ("inputs/day04" ++ suffix ++ ".txt") Day04.part1 Day04.part2
     "5" -> runDay ("inputs/day05" ++ suffix ++ ".txt") Day05.part1 Day05.part2
+    "6" -> runDay ("inputs/day06" ++ suffix ++ ".txt") Day06.part1 Day06.part2
     _ -> putStrLn "Usage: cabal run aoc2026 -- <day> [example]"
