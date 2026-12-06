@@ -2,24 +2,33 @@ module Day05 (part1, part2) where
 
 import Data.Set (Set)
 import Data.Set qualified as Set
-import Numeric (showOct)
+
+toOct :: Int -> Int
+toOct 0 = 0
+toOct n = toOct (n `quot` 8) * 10 + (n `rem` 8)
+
+replaceDigit :: Int -> Int -> Int -> Int
+replaceDigit old new n
+  | n < 10 = if n == old then new else n
+  | otherwise = replaceDigit old new (n `quot` 10) * 10 + (if d == old then new else d)
+  where
+    d = n `rem` 10
 
 parseButton :: String -> (Int -> Int)
-parseButton "oct" = \n -> read (showOct n "")
-parseButton "bksp" = (`div` 10)
-parseButton ('*' : xs) = (*) (read xs)
-parseButton ('/' : xs) = (`div` read xs)
+parseButton "oct" = toOct
+parseButton "bksp" = (`quot` 10)
+parseButton ('*' : xs) = let !k = read xs in (* k)
+parseButton ('/' : xs) = let !k = read xs in (`quot` k)
 parseButton s =
   case break (== '-') s of
-    (a, '-' : '>' : b) -> replaceDigit (head a) (head b)
-    (x, _) -> appendDigit $ head x
-  where
-    replaceDigit :: Char -> Char -> Int -> Int
-    replaceDigit old new n =
-      read $ map (\c -> if c == old then new else c) (show n)
-
-    appendDigit :: Char -> Int -> Int
-    appendDigit c n = read $ show n ++ [c]
+    (a, '-' : '>' : b) ->
+      let !old = read a
+          !new = read b
+       in replaceDigit old new
+    (x, _) ->
+      let !val = read x
+          !mul = 10 ^ length x
+       in \n -> n * mul + val
 
 parseButtons :: String -> [Int -> Int]
 parseButtons input = map (parseButton . filter (`notElem` "[]")) (words input)
