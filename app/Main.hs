@@ -8,6 +8,7 @@ import Day04 qualified
 import Day05 qualified
 import Day06 qualified
 import Day07 qualified
+import Day08 qualified
 import GHC.Clock (getMonotonicTimeNSec)
 import System.Environment (getArgs)
 import System.IO (readFile')
@@ -43,4 +44,5 @@ main = do
     "5" -> runDay ("inputs/day05" ++ suffix ++ ".txt") Day05.part1 Day05.part2
     "6" -> runDay ("inputs/day06" ++ suffix ++ ".txt") Day06.part1 Day06.part2
     "7" -> runDay ("inputs/day07" ++ suffix ++ ".txt") Day07.part1 Day07.part2
+    "8" -> runDay ("inputs/day08" ++ suffix ++ ".txt") Day08.part1 Day08.part2
     _ -> putStrLn "Usage: cabal run aoc2026 -- <day> [example]"
